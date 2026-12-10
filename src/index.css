@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic tokens: components use these names, so a theme is just one block of values. */
+/* Semantic tokens: components use these names, so a theme is just one block of values. */
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --well: #f5f7fa;
+  --field: #f9fafc;
+  --ink: #131a2a;
+  --muted: #667085;
+  --line: #e3e7ee;
+  --accent: #1f3b73;
+  --accent-ink: #ffffff;
+  --principal: #1f3b73;
+  --interest: #e3a21a;
+  --emi: #15803d;
+  --danger: #c0291f;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 12px 32px -8px rgb(16 24 40 / 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1017;
+  --surface: #151a24;
+  --well: #1a2030;
+  --field: #10141c;
+  --ink: #e6e9f0;
+  --muted: #8f99ab;
+  --line: #262d3c;
+  --accent: #7a98f2;
+  --accent-ink: #0b1020;
+  --principal: #7a98f2;
+  --interest: #e8b24a;
+  --emi: #5fd38d;
+  --danger: #ff8f84;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-well: var(--well);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-principal: var(--principal);
+  --color-interest: var(--interest);
+  --color-emi: var(--emi);
+  --color-danger: var(--danger);
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Range slider: filled track driven by --pct */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--pct), var(--line) var(--pct));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  transition: transform 0.12s ease;
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 300px) and (max-width: 374px) {
+  .result-breakdown {
+    gap: 0.5rem;
+  }
+
+  .result-breakdown .result-breakdown-donut {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .result-breakdown-donut-value {
+    font-size: 1.125rem;
+  }
+
+  .result-breakdown-donut-label {
+    margin-top: 0.125rem;
+    font-size: 0.625rem;
+  }
+
+  .result-breakdown-legend {
+    font-size: 0.75rem;
+  }
+
+  .result-breakdown-legend li {
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
